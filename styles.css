@@ -519,3 +519,31 @@ body.on-contact .float-cta { display: none; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
+
+/* ===== הבניין ברקע ===== */
+:root{--blue:#ffcf8f;--blue-soft:#ffdcab;--violet:#ffcf8f;--slate-300:#f6ecdf;--slate-400:#eadfd2;--slate-500:#cdbfb0}
+body{background:#2b2430}
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#2b2430}
+.scene img{position:absolute;top:0;left:0;max-width:none;width:100%;will-change:transform}
+.scene .back{left:-5%;width:110%;filter:blur(28px) brightness(.8)}
+.scene .front{left:var(--x,0)}
+.gradient-text{background:linear-gradient(135deg,#fff0d8,#ffc27a);-webkit-background-clip:text;background-clip:text}
+.cta-primary{background:#ffd59a;color:#2a1a08!important}
+.header-inner,.header-inner.scrolled{background:rgba(35,28,42,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,235,205,.22);padding:10px 16px}
+main>.hero,main>section>.container{background:rgba(30,24,36,.66);backdrop-filter:blur(12px);border:1px solid rgba(255,235,205,.2);border-radius:20px}
+main>.hero{margin:16px 12px 0;padding:32px 18px}
+main>section{padding:0!important;margin:0 12px;background:none;border:0}
+main>section>.container{padding-top:28px;padding-bottom:28px}
+main>*{margin-bottom:55vh!important;margin-bottom:55svh!important}
+.reason-card,.stat-card,.contact-panel,.form-box,.price-card{background:rgba(255,240,220,.07);border-color:rgba(255,235,205,.2)}
+footer{margin-top:20vh;background:rgba(24,19,28,.92)}
+@media(min-width:900px){
+ .scene .front{-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+ /* הטקסט לצד הבניין, מימין */
+ main{width:46%;min-width:420px;margin-right:2.5%;margin-left:auto}
+ main .contact-grid,main .reasons-grid,main .field-row{grid-template-columns:1fr}
+ main .stats{grid-template-columns:repeat(3,1fr)}
+}
+
+/* בלי הריבוע הכהה מאחורי "היתרונות": פינות עגולות כמו בשאר החלקים */
+main>section.reasons-bg{background:none;border:0;box-shadow:none}

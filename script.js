@@ -1,3 +1,47 @@
+// ===== גלילה חלקה לאורך הבניין =====
+(function () {
+  document.body.insertAdjacentHTML("afterbegin",
+    '<div class="scene" aria-hidden="true"><img class="back" src="tower.jpg" alt=""><img class="front" src="tower.jpg" alt=""></div>');
+  var scene = document.querySelector(".scene");
+  var back = scene.querySelector(".back"), front = scene.querySelector(".front");
+  var RATIO = 3119 / 756;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var goal = 0, now = 0, running = false, travel = 0, backTravel = 0;
+  function draw() {
+    front.style.transform = "translate3d(0," + -now * travel + "px,0)";
+    back.style.transform = "translate3d(0," + -now * backTravel + "px,0)";
+  }
+  function tick() {
+    now += (goal - now) * 0.085;
+    if (Math.abs(goal - now) < 0.0002) { now = goal; running = false; }
+    draw();
+    if (running) requestAnimationFrame(tick);
+  }
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    goal = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    if (still) { now = goal; draw(); return; }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function size() {
+    var vw = scene.clientWidth, vh = scene.clientHeight, wide = vw >= 900;
+    // רוחב הבניין: מספיק גדול כדי שתמיד יהיה לאורך מה לגלול
+    var w = wide ? Math.max(vw * 0.54, vh * 0.6) : Math.max(vw, vh * 0.5);
+    front.style.width = w + "px";
+    front.style.setProperty("--x", (wide ? vw * 0.27 : vw / 2) - w / 2 + "px");
+    travel = Math.max(0, w * RATIO - vh);
+    backTravel = Math.max(0, vw * 1.1 * RATIO - vh);
+    onScroll();
+    draw();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", size);
+  window.addEventListener("load", size);
+  // תוכן שמשתנה (טופס, תפריט) משנה את אורך העמוד
+  if ("ResizeObserver" in window) new ResizeObserver(onScroll).observe(document.body);
+  size();
+})();
+
 (function () {
   // Sticky header style on scroll
   var headerInner = document.getElementById("headerInner");
@@ -89,7 +133,7 @@
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "להזמנה · ₪300 ←";
+        submitBtn.textContent = "לשיחת ייעוץ ←";
       }
     }
   });
