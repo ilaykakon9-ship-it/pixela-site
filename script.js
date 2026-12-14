@@ -21,14 +21,15 @@
     });
   }
 
-  // Lead form → FormSubmit
+  // Lead form → Web3Forms
+  var WEB3FORMS_ACCESS_KEY = "793758af-90b7-43d8-9dc2-95cc9a4e8789";
+
   var form = document.getElementById("leadForm");
   if (!form) return;
 
   var submitBtn = document.getElementById("submitBtn");
   var formError = document.getElementById("formError");
   var formSuccess = document.getElementById("formSuccess");
-  var EMAIL = "pixela.site@gmail.com";
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -53,33 +54,26 @@
     }
 
     try {
-      var res = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      var formData = new FormData();
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+      formData.append("subject", "הזמנה חדשה מאתר pixela – " + name);
+      formData.append("from_name", "אתר pixela");
+      formData.append("name", name);
+      formData.append("phone", phone);
+      formData.append("business", (form.business.value || "").trim() || "לא צוין");
+      formData.append("message", (form.message.value || "").trim() || "אין הודעה נוספת");
+      formData.append("page", location.pathname);
+
+      var res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: name,
-          phone: phone,
-          business: (form.business.value || "").trim() || "לא צוין",
-          message: (form.message.value || "").trim() || "אין הודעה נוספת",
-          source_page: location.pathname,
-          _subject: "הזמנה חדשה מאתר pixela – " + name,
-          _template: "table",
-          _captcha: "false",
-          _honey: "",
-          _autoresponse:
-            "תודה שפניתם ל-pixela! קיבלנו את הפרטים ונחזור אליכם בהקדם לתיאום ההזמנה.",
-        }),
+        body: formData,
       });
 
-      var data = null;
-      try {
-        data = await res.json();
-      } catch (_) {}
+      var data = await res.json().catch(function () {
+        return null;
+      });
 
-      if (!res.ok || (data && (data.success === false || data.success === "false"))) {
+      if (!res.ok || !data || data.success === false) {
         throw new Error((data && data.message) || "send failed");
       }
 
@@ -89,7 +83,7 @@
     } catch (err) {
       if (formError) {
         formError.textContent =
-          "לא הצלחנו לשלוח את הפנייה כרגע. נסו שוב בעוד כמה שניות, או שלחו ישירות למייל pixela.site@gmail.com";
+          "לא הצלחנו לשלוח את הפנייה כרגע. נסו שוב, או שלחו ישירות למייל pixela.site@gmail.com";
         formError.style.display = "block";
       }
     } finally {

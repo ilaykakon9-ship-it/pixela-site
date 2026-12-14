@@ -131,11 +131,11 @@ button, input, textarea { font: inherit; }
 
 .hero {
   text-align: center;
-  padding: 112px 20px 80px;
+  padding: 88px 20px 48px;
   max-width: 768px;
   margin: 0 auto;
 }
-@media (min-width: 640px) { .hero { padding: 144px 32px 112px; } }
+@media (min-width: 640px) { .hero { padding: 112px 32px 64px; } }
 
 .badge {
   display: inline-flex;
@@ -217,11 +217,11 @@ h1 {
 .btn-secondary:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); }
 
 .pills {
-  margin-top: 40px;
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 24px;
+  gap: 10px 20px;
   list-style: none;
 }
 .pills li {
@@ -233,8 +233,8 @@ h1 {
 }
 .check { color: var(--blue); flex-shrink: 0; }
 
-section { padding: 80px 0; }
-@media (min-width: 1024px) { section { padding: 112px 0; } }
+section { padding: 48px 0; }
+@media (min-width: 1024px) { section { padding: 64px 0; } }
 
 .section-label {
   font-size: 12px;
@@ -252,9 +252,9 @@ section { padding: 80px 0; }
 @media (min-width: 640px) { .section-title { font-size: 2.25rem; } }
 
 .stats {
-  margin-top: 48px;
+  margin-top: 28px;
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
 @media (min-width: 640px) { .stats { grid-template-columns: repeat(3, 1fr); } }
 .stat-card {
@@ -274,34 +274,34 @@ section { padding: 80px 0; }
   background: var(--ink-2);
 }
 .reasons-grid {
-  margin-top: 48px;
+  margin-top: 28px;
   display: grid;
-  gap: 20px;
+  gap: 14px;
 }
 @media (min-width: 640px) { .reasons-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .reasons-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .reasons-grid { grid-template-columns: repeat(3, 1fr); } }
 .reason-card {
   border-radius: 16px;
   border: 1px solid rgba(255,255,255,0.08);
   background: rgba(255,255,255,0.03);
-  padding: 24px;
+  padding: 16px 18px;
   transition: border-color 0.15s, background 0.15s;
 }
 .reason-card:hover { border-color: rgba(59,130,246,0.4); background: rgba(255,255,255,0.06); }
 .reason-icon {
   display: flex;
-  height: 44px;
-  width: 44px;
+  height: 36px;
+  width: 36px;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid rgba(59,130,246,0.3);
   background: rgba(59,130,246,0.1);
   color: var(--blue-soft);
-  font-size: 20px;
+  font-size: 16px;
 }
-.reason-card h3 { margin-top: 20px; font-size: 1.125rem; font-weight: 700; }
-.reason-card p { margin-top: 8px; font-size: 15px; color: var(--slate-400); line-height: 1.6; }
+.reason-card h3 { margin-top: 12px; font-size: 1.05rem; font-weight: 700; }
+.reason-card p { margin-top: 6px; font-size: 14px; color: var(--slate-400); line-height: 1.5; }
 
 .contact-panel {
   border-radius: 32px;
